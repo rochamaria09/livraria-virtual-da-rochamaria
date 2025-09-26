@@ -1,0 +1,305 @@
+/* Estilos Globais e Layout Básico */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f4f4;
+    color: #333;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+header {
+    background-color: #2c3e50;
+    color: white;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 24px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+    font-weight: bold;
+    transition: color 0.3s;
+}
+
+nav a:hover {
+    color: #ecf0f1;
+}
+
+main {
+    padding: 20px;
+    flex-grow: 1;
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+footer {
+    background-color: #34495e;
+    color: white;
+    text-align: center;
+    padding: 10px 0;
+    margin-top: auto;
+}
+
+/* Estilos de Botão */
+.btn {
+    background-color: #3498db;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    text-decoration: none;
+    display: inline-block;
+    transition: background-color 0.3s;
+}
+
+.btn:hover {
+    background-color: #2980b9;
+}
+
+/* Estilo da Grid (Catálogo) */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 20px;
+    padding: 20px 0;
+}
+
+/* Estilo do Card (Catálogo) */
+.card {
+    background: white;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.card img {
+    width: 100%;
+    max-height: 250px;
+    object-fit: cover;
+    border-radius: 4px;
+    margin-bottom: 10px;
+}
+
+.card .title {
+    font-weight: bold;
+    font-size: 16px;
+    margin-bottom: 5px;
+}
+
+.card .author {
+    font-size: 14px;
+    color: #777;
+    margin-bottom: 10px;
+}
+
+.card .price-row {
+    margin-top: auto;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 10px;
+}
+
+.card .price {
+    font-weight: bold;
+    color: #27ae60;
+    font-size: 18px;
+}
+
+/* -------------------------------------------------------------------------- */
+/* ESTILOS DO CARRINHO (FORNECIDOS POR VOCÊ - COM PEQUENAS ADIÇÕES) */
+/* -------------------------------------------------------------------------- */
+
+/* Estilo dos itens do carrinho */
+.cart-item {
+    background: white;
+    display: flex;
+    align-items: center;
+    padding: 15px; /* Aumentei um pouco */
+    border-radius: 8px; /* Aumentei um pouco */
+    box-shadow: 0 1px 4px rgba(0,0,0,0.15); /* Ajustei a sombra */
+    margin-bottom: 15px; /* Aumentei a margem */
+    gap: 15px; /* Espaçamento entre imagem e info */
+}
+
+/* Miniatura do livro no carrinho */
+.cart-item img {
+    width: 70px; /* Aumentei */
+    height: 100px; /* Aumentei */
+    object-fit: cover;
+    /* margin-right: 12px; REMOVIDO, AGORA USANDO GAP */
+    border-radius: 4px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+}
+
+/* Informações do livro no carrinho */
+.cart-item > div { /* Mudança de .cart-info para um seletor mais específico */
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 5px;
+}
+
+.cart-item p {
+    margin: 0; /* Remover margem padrão dos parágrafos */
+}
+
+.cart-item strong {
+    font-weight: bold;
+}
+
+.cart-item p:first-child strong { /* Título */
+    font-size: 16px;
+    margin-bottom: 2px;
+}
+
+.cart-item p:nth-child(2) { /* Autor */
+    font-size: 14px;
+    color: #555;
+    margin-bottom: 2px;
+}
+
+.cart-item .btn {
+    padding: 4px 8px;
+    font-size: 12px;
+    margin: 0 3px;
+    background-color: #bdc3c7;
+    color: #333;
+}
+
+.cart-item .btn:hover {
+    background-color: #95a5a6;
+}
+
+/* Botão de Remover */
+.cart-item button:last-child {
+    background-color: #e74c3c;
+    color: white;
+    padding: 6px 10px;
+    font-size: 14px;
+    margin-top: 10px;
+}
+
+.cart-item button:last-child:hover {
+    background-color: #c0392b;
+}
+
+/* Resumo do Carrinho */
+#cart-summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    border-top: 2px solid #ccc;
+    margin-top: 20px;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+#cart-summary .btn {
+    background-color: #27ae60;
+}
+
+#cart-summary .btn:hover {
+    background-color: #2ecc71;
+}
+
+/* Mensagem de Carrinho Vazio */
+#empty-cart {
+    text-align: center;
+    padding: 40px;
+    font-size: 18px;
+    color: #777;
+}
+
+/* Hero Section (Apenas para Index) */
+.hero {
+    text-align: center;
+    padding: 50px 20px;
+    background-color: #ecf0f1;
+    border-radius: 8px;
+    margin-top: 20px;
+}
+
+/* Estilos de Botão (Apenas para garantir que o hero-btn fique legal) */
+.btn.hero-btn {
+    background-color: #e74c3c; /* Cor de destaque (vermelho) */
+    font-size: 18px;
+    padding: 12px 25px;
+    margin-top: 15px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+}
+
+.btn.hero-btn:hover {
+    background-color: #c0392b;
+}
+
+.main.home {
+    /* Remove o padding padrão para a imagem ocupar a largura total do main */
+    padding: 0; 
+}
+
+.hero {
+    /* Removido: background-color: #ecf0f1; */
+    
+    /* Configuração da Imagem de Fundo */
+    background-image: url("https://cdn-clubecandeias.s3.sa-east-1.amazonaws.com/uploads/2021/05/as-maiores-bibliotecas-do-mundo.jpg"); 
+    background-size: cover; /* Garante que a imagem cubra toda a área */
+    background-position: center; /* Centraliza a imagem */
+    background-attachment: fixed; /* Efeito Parallax suave */
+    
+    color: white; /* Texto claro para contrastar com o fundo */
+    padding: 80px 20px; /* Mais espaço interno */
+    border-radius: 0; /* Remove o border-radius */
+    margin-top: 0;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.7); /* Sombra para o texto */
+    text-align: center;
+    min-height: 400px;
+    
+    /* Sobreposição semi-transparente escura para melhor legibilidade */
+    position: relative; 
+    z-index: 1; /* Garante que o conteúdo fique sobre a sobreposição */
+}
+
+/* Adiciona a sobreposição (overlay) escura */
+.hero::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.4); /* Preto com 40% de transparência */
+    border-radius: 0;
+    z-index: -1; /* Fica atrás do conteúdo .hero */
+}
+
+.hero h2 {
+    font-size: 3em; /* Título maior */
+    margin-bottom: 10px;
+}
+
+.hero p {
+    font-size: 1.2em;
+    max-width: 600px;
+    margin: 10px auto;
+}
